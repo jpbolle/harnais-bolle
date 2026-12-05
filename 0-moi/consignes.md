@@ -264,12 +264,82 @@ pas l'intérêt » (création d'un point de théorie).*
 **Page à cards : les boutons d'action vont TOUJOURS sous la ligne de cards.**
 Dans une page qui s'ouvre sur une rangée de cards (un hub), l'ordre est fixe : titre (et
 sélecteur d'année s'il y en a un) → les cards → les boutons d'action → le contenu de la card
-ouverte. Jamais de boutons entre le titre et les cards.
+ouverte. Jamais de boutons entre le titre et les cards. Les boutons d'action sont **alignés à
+droite**, avec un espace franc qui les détache des cards.
 **Pourquoi** : les cards sont le menu de la page ; des boutons posés au-dessus d'elles se
 lisent comme le menu et repoussent le vrai menu sous le pli. Vécu sur la page Présence de
 KitSchool, où « Prise de présence », « Arrivée tardive »… surmontaient les cards.
 *Origine : consigne JP, session KitSchool du 2026-10-12 (`AGENTS.md` KitSchool § Conventions) ;
-recopiée ici le 2026-10-20 parce qu'elle vaut pour toute app à cards (recto-versia, pedagokitApp…).*
+recopiée ici le 2026-10-20 parce qu'elle vaut pour toute app à cards (recto-versia, pedagokitApp…). ;
+alignement à droite ajouté le 2026-11-30 (catalogue des matières de KitSchool : « mettre les boutons
+d'action à droite, comme toujours dans l'app »).*
+
+**Une liste énorme ne s'ouvre qu'après les premières lettres tapées.**
+Un champ de choix dont la liste est longue (le personnel, tous les groupes d'une année, les
+classes) n'affiche **rien** à l'ouverture, sauf une invite (« Tape les premières lettres… ») :
+la liste n'apparaît qu'après **2 lettres**. L'entrée qui vide le champ reste offerte. Dans la
+liste, ce qu'on choisit (l'abréviation, le code) ne se coupe jamais au profit du détail.
+**Pourquoi** : déroulée d'emblée, une liste de ~400 abréviations couvre l'écran sans aider à
+trouver ; on fait défiler au lieu de taper. Un seul seuil pour toute l'app — deux seuils dans
+deux écrans finiraient par se contredire.
+*Origine : session KitSchool du 2026-11-10 (« je préfère qu'il ne s'affiche que lorsque
+l'utilisateur a tapé les premières lettres d'un mot. C'est un pattern, une règle que je croyais
+inscrite dans le harnais »). Mise en œuvre KitSchool : option `apresSaisie` de
+`ComboboxFiltrable`, seuil `LETTRES_AVANT_LISTE`.*
+
+**Une information ne s'affiche qu'à UN seul endroit de l'écran.**
+Pas de répétition : ce qui se lit déjà quelque part ne se redit pas à côté. Une liste de
+personnes ne paraît pas deux fois (à cocher en haut, puis en pastilles en bas) ; un choix ne
+se propose pas dans deux encadrés ; un jour sélectionné dans un calendrier ne se réécrit pas en
+titre dessous. Même retenue pour les couleurs : quand un état en recouvre un autre, on n'en
+montre qu'un — pas une couleur de plus.
+**Pourquoi** : deux endroits qui disent la même chose font hésiter (« lequel fait foi ? »),
+prennent de la place, et finissent par se contredire dès qu'on en modifie un seul.
+**Comment ça se manifeste si on l'oublie** : l'utilisateur coche en haut, retire en bas, et ne
+sait plus ce qui partira. *(déduit — à valider)*
+*Origine : session KitSchool du 2026-11-21, popup « Nouveau message » et choix de créneaux —
+« pas de répétition », « restons cohérents et ne les conservons que dans l'encadré prévu à cet
+effet », « ne démultiplions pas les couleurs ».*
+
+**Un menu déroulant a toujours de l'air entre sa flèche et sa bordure.**
+La flèche d'un menu déroulant ne colle jamais au bord droit du champ : un espace net la sépare
+de la bordure (0,5 rem dans KitSchool), et le texte ne passe pas dessous.
+**Pourquoi** : une flèche plaquée contre la bordure se lit comme un défaut de finition, et
+l'utilisateur le voit à chaque formulaire — « c'est dérangeant, et laid ».
+**Comment la tenir** : par UNE règle de la feuille de style, valable pour tous les menus de
+l'app, jamais par une classe à répéter écran par écran (un nouveau menu l'oublierait). La
+flèche du navigateur ne se décale pas avec un `padding` (marge intérieure) : on la remplace par
+un chevron dessiné, placé à distance du bord. Un menu qui dessine déjà sa propre flèche est
+exclu de la règle, sinon il en montre deux.
+*Origine : session KitSchool du 2026-12-01 (« dans tes boutons de menu déroulant, tu ne mets
+pas de padding entre la bordure et la flèche du menu », puis « corriger ce défaut partout dans
+le site »). Mise en œuvre KitSchool : règle `select:not(.appearance-none)` de
+`src/app/globals.css`, écrite hors de tout `@layer` pour passer devant les classes utilitaires.*
+
+**Les boutons d'action propres à UN onglet vont dans la ligne des onglets, à droite.**
+Quand des boutons ne servent que dans un onglet (ou deux), ils ne restent pas dans la barre
+commune de la page : ils se posent au bout de la ligne des onglets, alignés à droite, et
+n'apparaissent que sur les onglets qu'ils concernent. Ce qu'ils ouvrent (un petit formulaire en
+ligne) s'ouvre juste sous cette ligne, là où est le bouton.
+**Pourquoi** : un bouton posé dans la barre commune se lit comme valable pour toute la page ; à
+côté de son onglet, on voit d'un coup d'œil à quoi il s'applique.
+**Comment ça se manifeste si on l'oublie** : l'utilisateur cherche ce que fait le bouton dans
+un onglet où il ne fait rien. *(déduit — à valider)*
+*Origine : session KitSchool du 2026-12-01, catalogue des matières (« ces boutons ne concernent
+pour l'instant que options PEQ. Si c'est le cas, alors déplacer ces boutons dans l'onglet, à
+droite »). Complète la règle des pages à cards ci-dessus (boutons sous les cards, à droite).*
+
+**Un geste qui DÉPLACE l'élément ne se fait pas par un clic sur cet élément : glisser-déposer.**
+Quand changer une valeur fait changer l'élément de place (une étiquette qui passe d'une colonne
+à l'autre, une carte qui change de liste), on ne pose pas un bouton à cliquer sur l'élément :
+l'utilisateur le **glisse** là où il doit aller, par une poignée (points verticaux) à côté du
+nom. Le nom garde son clic habituel (ouvrir la fiche).
+**Pourquoi** : à chaque clic, l'élément saute ailleurs sous le doigt ; il faut le retrouver pour
+cliquer encore, et un clic de trop le range au mauvais endroit sans qu'on l'ait voulu.
+*Origine : session KitSchool du 2026-12-01, vue de classe du Passeport PEQ — une pastille de
+couleur à cliquer faisait changer l'étiquette de colonne (« chaque fois que je change de couleur,
+l'étiquette saute d'une colonne à l'autre », « je remplacerais par les points verticaux du drag
+and drop : au prof de déplacer l'élève »).*
 
 ---
 
