@@ -341,6 +341,20 @@ couleur à cliquer faisait changer l'étiquette de colonne (« chaque fois que j
 l'étiquette saute d'une colonne à l'autre », « je remplacerais par les points verticaux du drag
 and drop : au prof de déplacer l'élève »).*
 
+**Une action sur plusieurs éléments se confirme par un panneau dans la page, pas par une alerte.**
+Quand un bouton agit sur un lot (envoyer plusieurs commandes, prévenir plusieurs personnes…), il
+n'ouvre pas une alerte du navigateur (« Envoyer pour 7 éléments ? OK / Annuler ») : il ouvre, dans
+la page, un panneau qui **liste les éléments concernés, tous cochés**, avec un résumé (nombre,
+total) et deux boutons, « Annuler » et « Envoyer (n) ». L'utilisateur décoche ceux qui doivent
+attendre ; seuls les cochés partent.
+**Pourquoi** : une alerte annonce un nombre sans montrer qui est concerné ni permettre d'en
+retirer un ; on valide à l'aveugle, ou on annule tout pour aller vérifier ailleurs.
+*Origine : session Boutique LIFRAS du 2026-12-08, bon de commande groupé vers 4D (« pas d'alert
+comme dans la capture mais [un panneau] qui liste les commanditaires avec possibilité d'en retirer
+un ou plusieurs »). Mise en œuvre : `admin/src/admin.html`, `openGroupPanel()`. Complète la règle
+« pas de popups en cascade » : une alerte du navigateur reste acceptable pour confirmer UNE action
+sur UN élément.*
+
 ---
 
 ## Comment enrichir ce fichier
